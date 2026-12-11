@@ -43,7 +43,7 @@ export const styles = stylex.create({
     borderColor: 'transparent',
     borderBottomColor: 'transparent',
     transitionProperty: 'color, border-bottom-color',
-    transitionDuration: durations.fast,
+    transitionDuration: durations.base,
     transitionTimingFunction: easings.standard,
     outline: 'none',
     
@@ -67,8 +67,8 @@ export const styles = stylex.create({
 
   // State when data-state="active"
   itemActive: {
-    color: colors.textBrand,
-    borderBottomColor: colors.fillBrandStrong,
+    color: colors.textStrong,
+    borderBottomColor: colors.accent,
   },
 
   // Sizes

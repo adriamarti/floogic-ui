@@ -42,8 +42,10 @@ describe('Accordion Component', () => {
     );
 
     const trigger = screen.getByRole('button', { name: /Toggle Item 1/i });
+    expect(trigger).toHaveTextContent('+');
     await user.click(trigger);
 
     expect(await screen.findByText('Expandable Content')).toBeInTheDocument();
+    expect(trigger).toHaveTextContent('−');
   });
 });

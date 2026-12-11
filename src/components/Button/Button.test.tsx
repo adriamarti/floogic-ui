@@ -55,4 +55,32 @@ describe('Button Component', () => {
     expect(button.className).toContain('custom-test-class');
     expect(button.style.marginTop).toBe('20px');
   });
+
+  it('applies primary icon badge styling only for non-iconOnly primary buttons', () => {
+    const { rerender } = render(
+      <Button variant="primary" tone="brand">
+        <Button.Icon data-testid="icon">→</Button.Icon>
+        <Button.Label>Primary</Button.Label>
+      </Button>
+    );
+    const primaryIconClass = screen.getByTestId('icon').className;
+
+    rerender(
+      <Button variant="secondary" tone="neutral">
+        <Button.Icon data-testid="icon">→</Button.Icon>
+        <Button.Label>Secondary</Button.Label>
+      </Button>
+    );
+    const secondaryIconClass = screen.getByTestId('icon').className;
+
+    rerender(
+      <Button variant="primary" tone="brand" iconOnly aria-label="Action">
+        <Button.Icon data-testid="icon">→</Button.Icon>
+      </Button>
+    );
+    const iconOnlyClass = screen.getByTestId('icon').className;
+
+    expect(primaryIconClass).not.toBe(secondaryIconClass);
+    expect(iconOnlyClass).toBe(secondaryIconClass);
+  });
 });

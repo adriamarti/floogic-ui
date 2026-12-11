@@ -3,6 +3,7 @@ import { colors } from '../../tokens/colors.stylex';
 import { spacing } from '../../tokens/spacing.stylex';
 import { shape } from '../../tokens/shape.stylex';
 import { fonts, fontSizes } from '../../tokens/typography.stylex';
+import { durations, easings } from '../../tokens/motion.stylex';
 
 export const styles = stylex.create({
   container: {
@@ -25,7 +26,9 @@ export const styles = stylex.create({
     width: '100%',
     height: '100%',
     borderRadius: shape.radiusFull,
-    transition: 'transform 660ms cubic-bezier(0.65, 0, 0.35, 1)',
+    transitionProperty: 'transform',
+    transitionDuration: durations.slower,
+    transitionTimingFunction: easings.standard,
     transform: 'translateX(-100%)', 
   },
   indicatorDynamic: (offset: number) => ({

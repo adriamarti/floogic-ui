@@ -27,13 +27,13 @@ import { colors, spacing, shape } from '@floogic/ui';
 
 | Token Export | Keys & Usage |
 | :--- | :--- |
-| **`colors`** | `backgroundBase`, `backgroundRaised`, `fillBrandStrong`, `fillNeutralWeak`, `textStrong`, `textWeak`, `strokeWeak`, `statusError`, `statusSuccess` |
+| **`colors`** | `backgroundBase`, `backgroundRaised`, `backgroundOverlay`, `backgroundSunken`, `backgroundInput`, `fillStrong`, `fillBrandStrong`, `accent`, `focus`, `textStrong`, `textWeak`, `strokeWeak`, `textError`, `textSuccess` |
 | **`spacing`** | `space1` (4px), `space2` (8px), `space3` (12px), `space4` (16px), `space6` (24px), `space8` (32px), `space12` (48px) |
-| **`shape`** | `radiusNone`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusFull` |
-| **`borders`** | `hairline`, `medium`, `thick`, `accent` |
-| **`typography`** | `fonts.sans`, `fontSizes.h1`..`h6`, `fontSizes.body`, `fontSizes.caption`, `fontWeights.medium`..`bold` |
-| **`elevation`** | `elev1`, `elev2`, `elev3` |
-| **`motion`** | `durations.fast`, `durations.normal`, `easings.standard` |
+| **`shape`** | `radius0` (0px), `radiusSm` (5px), `radiusMd` (8px), `radiusLg` (12px), `radiusXl` (16px), `radiusFull` |
+| **`borders`** | `hairline` (1px), `medium` (2px), `accent` (4px) |
+| **`typography`** | `fonts.serif` (`Newsreader`), `fonts.sans` (`Geist`), `fonts.mono` (`Geist Mono`), `fontSizes.displayLg`..`captionSm`, `fontWeights.regular`..`black` |
+| **`elevation`** | `elev1`, `elev2`, `elev3`, `elev4` |
+| **`motion`** | `durations.fast` (140ms), `durations.base` (240ms), `durations.slow` (380ms), `easings.standard` |
 
 ---
 
@@ -43,13 +43,13 @@ import { colors, spacing, shape } from '@floogic/ui';
 - **Alert**: `<Alert tone="error"|"warning"|"success"|"neutral"><Alert.Icon /><Alert.Heading>Title</Alert.Heading><Alert.Description>Msg</Alert.Description><Alert.Actions><Button ... /></Alert.Actions></Alert>`
 - **AlertGlobal**: `<AlertGlobal tone="warning"><AlertGlobal.Icon /><AlertGlobal.Description>System notice</AlertGlobal.Description><AlertGlobal.Actions><Button ... /></AlertGlobal.Actions></AlertGlobal>`
 - **Avatar**: `<Avatar size="large"><Avatar.Image src="..." /><Avatar.Fallback>AD</Avatar.Fallback><Avatar.Badge><BadgeDot status="online" /></Avatar.Badge></Avatar>`
-- **Badge**: `<Badge tone="brand" size="medium"><Badge.Icon><Icon /></Badge.Icon><Badge.Label>Label</Badge.Label></Badge>`
-- **BadgeCount**: `<BadgeCount count={5} max={99} overflow="ellipsis" />`
-- **BadgeDot**: `<BadgeDot status="online"|"offline"|"busy"|"away" />`
+- **Badge**: `<Badge tone="neutral"|"inverse"|"brand"|"success"|"warning"|"error"|"information" size="medium"><Badge.Icon><Icon /></Badge.Icon><Badge.Label>Label</Badge.Label></Badge>`
+- **BadgeCount**: `<BadgeCount count={5} max={99} />`
+- **BadgeDot**: `<BadgeDot status="online"|"offline"|"busy"|"away"|"notification" />`
 - **Breadcrumbs**: `<Breadcrumbs><Breadcrumbs.Item href="#">Home</Breadcrumbs.Item><Breadcrumbs.Item current>Current</Breadcrumbs.Item></Breadcrumbs>`
-- **Button**: `<Button variant="primary" tone="brand" size="medium"><Button.Icon><Icon /></Button.Icon><Button.Label>Click</Button.Label></Button>`
+- **Button**: `<Button variant="primary" size="medium"><Button.Icon><Icon /></Button.Icon><Button.Label>Click</Button.Label></Button>` (defaults to `tone="neutral"` using `colors.fillStrong`; use `tone="brand"` explicitly for vermilion CTAs)
 - **ButtonGroup**: `<ButtonGroup orientation="horizontal" size="medium"><Button ... /><Button ... /></ButtonGroup>`
-- **Card**: `<Card variant="elevated"><Card.Media src="..." /><Card.Content><Card.Heading>Heading</Card.Heading><Card.Description>Desc</Card.Description><Card.Footer><Button ... /></Card.Footer></Card.Content></Card>`
+- **Card**: `<Card layout="vertical"><Card.Media src="..." /><Card.Content><Card.Heading>Heading</Card.Heading><Card.Description>Desc</Card.Description><Card.Footer><Button ... /></Card.Footer></Card.Content></Card>`
 - **CheckboxGroup**: `<CheckboxGroup><CheckboxGroup.Label>Options</CheckboxGroup.Label><CheckboxGroup.Item value="1">Choice 1</CheckboxGroup.Item><CheckboxGroup.Hint>Help text</CheckboxGroup.Hint></CheckboxGroup>`
 - **DatePicker**: `<DatePicker date={date} onDateChange={setDate} />`
 - **Divider**: `<Divider orientation="horizontal"|"vertical" />`
@@ -72,7 +72,7 @@ import { colors, spacing, shape } from '@floogic/ui';
 - **TextInput**: `<TextInput><TextInput.Label>Label</TextInput.Label><TextInput.Field placeholder="..." value={val} onChange={...} /></TextInput>`
 - **Toast**: `<Toast open={open} onOpenChange={setOpen}><Toast.Title>Notice</Toast.Title><Toast.Description>Details</Toast.Description><Toast.Close /></Toast>`
 - **Tooltip**: `<Tooltip><Tooltip.Trigger><Button ... /></Tooltip.Trigger><Tooltip.Content>Tooltip text</Tooltip.Content></Tooltip>`
-- **Typography**: `<Typography variant="h1"|"h2"|"h3"|"body"|"caption">Text content</Typography>`
+- **Typography**: `<Typography variant="displayLg"|"h1"|"h2"|"h3"|"bodyMd"|"captionMd">Text content</Typography>`
 
 ---
 
@@ -102,7 +102,7 @@ export function AuthCard() {
           <TextInput.Field placeholder="user@example.com" type="email" />
         </TextInput>
         <Card.Footer>
-          <Button variant="primary" tone="brand">
+          <Button variant="primary">
             <Button.Label>Continue</Button.Label>
           </Button>
         </Card.Footer>

@@ -8,12 +8,19 @@ import { mergeStyles } from '../../utils/mergeStyles';
 // ---------------------------------------------------------------------------
 
 export type CardLayout = 'vertical' | 'horizontal';
+export type CardSurface = 'raised' | 'sunken' | 'inverse';
 
 interface CardContextValue {
   layout: CardLayout;
+  surface: CardSurface;
+  interactive: boolean;
 }
 
-const CardContext = React.createContext<CardContextValue>({ layout: 'vertical' });
+const CardContext = React.createContext<CardContextValue>({
+  layout: 'vertical',
+  surface: 'raised',
+  interactive: false,
+});
 
 export function useCardContext() {
   return React.useContext(CardContext);
@@ -26,6 +33,7 @@ export function useCardContext() {
 export interface CardProps extends React.ComponentPropsWithoutRef<'div'> {
   stylex?: stylex.StyleXStyles;
   layout?: CardLayout;
+  surface?: CardSurface;
   as?: React.ElementType;
   reactive?: boolean;
   href?: string;
@@ -39,20 +47,48 @@ export interface CardProps extends React.ComponentPropsWithoutRef<'div'> {
  * Used to display content and actions on a single topic.
  */
 const CardRoot = forwardRef<HTMLElement, CardProps>(
-  ({ layout = 'vertical', as: Component = 'div', reactive = false, stylex: stylexProp, className, style, children, ...props }, ref) => {
+  (
+    {
+      layout = 'vertical',
+      surface = 'raised',
+      as: Component = 'div',
+      reactive = false,
+      stylex: stylexProp,
+      className,
+      style,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const layoutStyle = layout === 'horizontal' ? styles.layoutHorizontal : styles.layoutVertical;
-    const isInteractive = Component === 'button' || Component === 'a' || props.onClick;
-    
+    const isInteractive = Boolean(Component === 'button' || Component === 'a' || props.onClick);
+    const interactive = isInteractive || reactive;
+
+    const surfaceStyle = interactive
+      ? surface === 'sunken'
+        ? styles.surfaceSunkenInteractive
+        : surface === 'inverse'
+          ? styles.surfaceInverseInteractive
+          : styles.surfaceRaisedInteractive
+      : surface === 'sunken'
+        ? styles.surfaceSunken
+        : surface === 'inverse'
+          ? styles.surfaceInverse
+          : styles.surfaceRaised;
+
     return (
-      <CardContext.Provider value={{ layout }}>
-        <Component 
-          ref={ref as any} 
+      <CardContext.Provider value={{ layout, surface, interactive }}>
+        <Component
+          ref={ref as any}
           {...props}
           {...mergeStyles(
             stylex.props(
-              styles.root, 
+              styles.root,
               layoutStyle,
-              isInteractive && !reactive && styles.rootInteractive,
+              surfaceStyle,
+              interactive && styles.rootInteractive,
+              interactive && stylex.defaultMarker(),
               reactive && styles.rootReactive,
               stylexProp
             ),
@@ -78,16 +114,29 @@ export interface CardMediaProps extends React.ComponentPropsWithoutRef<'img'> {
 
 const CardMedia = forwardRef<HTMLImageElement, CardMediaProps>(
   ({ stylex: stylexProp, className, style, alt = '', ...props }, ref) => {
-    const { layout } = useCardContext();
-    const layoutStyle = layout === 'horizontal' ? styles.mediaHorizontal : styles.mediaVertical;
+    const { layout, interactive } = useCardContext();
+    const wrapperLayoutStyle =
+      layout === 'horizontal' ? styles.mediaWrapperHorizontal : styles.mediaWrapperVertical;
+    const mediaLayoutStyle = layout === 'horizontal' ? styles.mediaHorizontal : styles.mediaVertical;
 
     return (
-      <img 
-        ref={ref} 
-        alt={alt}
-        {...props}
-        {...mergeStyles(stylex.props(styles.media, layoutStyle, stylexProp), className, style)}
-      />
+      <div {...stylex.props(styles.mediaWrapper, wrapperLayoutStyle)}>
+        <img
+          ref={ref}
+          alt={alt}
+          {...props}
+          {...mergeStyles(
+            stylex.props(
+              styles.media,
+              mediaLayoutStyle,
+              interactive && styles.mediaInteractive,
+              stylexProp
+            ),
+            className,
+            style
+          )}
+        />
+      </div>
     );
   }
 );
@@ -100,8 +149,8 @@ export interface CardContentProps extends React.ComponentPropsWithoutRef<'div'> 
 const CardContent = forwardRef<HTMLDivElement, CardContentProps>(
   ({ stylex: stylexProp, className, style, children, ...props }, ref) => {
     return (
-      <div 
-        ref={ref} 
+      <div
+        ref={ref}
         {...props}
         {...mergeStyles(stylex.props(styles.content, stylexProp), className, style)}
       >
@@ -118,11 +167,20 @@ export interface CardIconProps extends React.ComponentPropsWithoutRef<'div'> {
 
 const CardIcon = forwardRef<HTMLDivElement, CardIconProps>(
   ({ stylex: stylexProp, className, style, children, ...props }, ref) => {
+    const { surface } = useCardContext();
     return (
-      <div 
-        ref={ref} 
+      <div
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.iconContainer, stylexProp), className, style)}
+        {...mergeStyles(
+          stylex.props(
+            styles.iconContainer,
+            surface === 'inverse' && styles.iconContainerInverse,
+            stylexProp
+          ),
+          className,
+          style
+        )}
       >
         {children}
       </div>
@@ -137,11 +195,20 @@ export interface CardHeadingProps extends React.ComponentPropsWithoutRef<'h3'> {
 
 const CardHeading = forwardRef<HTMLHeadingElement, CardHeadingProps>(
   ({ stylex: stylexProp, className, style, children, ...props }, ref) => {
+    const { surface } = useCardContext();
     return (
-      <h3 
-        ref={ref} 
+      <h3
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.heading, stylexProp), className, style)}
+        {...mergeStyles(
+          stylex.props(
+            styles.heading,
+            surface === 'inverse' && styles.headingInverse,
+            stylexProp
+          ),
+          className,
+          style
+        )}
       >
         {children}
       </h3>
@@ -156,11 +223,20 @@ export interface CardDescriptionProps extends React.ComponentPropsWithoutRef<'p'
 
 const CardDescription = forwardRef<HTMLParagraphElement, CardDescriptionProps>(
   ({ stylex: stylexProp, className, style, children, ...props }, ref) => {
+    const { surface } = useCardContext();
     return (
-      <p 
-        ref={ref} 
+      <p
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.description, stylexProp), className, style)}
+        {...mergeStyles(
+          stylex.props(
+            styles.description,
+            surface === 'inverse' && styles.descriptionInverse,
+            stylexProp
+          ),
+          className,
+          style
+        )}
       >
         {children}
       </p>
@@ -175,11 +251,20 @@ export interface CardFooterProps extends React.ComponentPropsWithoutRef<'div'> {
 
 const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
   ({ stylex: stylexProp, className, style, children, ...props }, ref) => {
+    const { surface } = useCardContext();
     return (
-      <div 
-        ref={ref} 
+      <div
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.footer, stylexProp), className, style)}
+        {...mergeStyles(
+          stylex.props(
+            styles.footer,
+            surface === 'inverse' && styles.footerInverse,
+            stylexProp
+          ),
+          className,
+          style
+        )}
       >
         {children}
       </div>

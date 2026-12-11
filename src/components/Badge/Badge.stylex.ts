@@ -14,8 +14,9 @@ export const styles = stylex.create({
     borderStyle: 'solid',
     borderWidth: borders.hairline,
     borderRadius: shape.radiusFull,
-    fontFamily: fonts.sans,
+    fontFamily: fonts.mono,
     fontWeight: fontWeights.medium,
+    fontVariantNumeric: 'tabular-nums',
     lineHeight: 1,
     whiteSpace: 'nowrap',
     gap: spacing.space1,
@@ -28,7 +29,7 @@ export const styles = stylex.create({
     paddingBottom: spacing.space1,
     paddingLeft: spacing.space15,
     paddingRight: spacing.space15,
-    fontSize: fontSizes.bodySm,
+    fontSize: fontSizes.captionSm,
     gap: spacing.space1,
   },
   sizeMedium: {
@@ -37,7 +38,7 @@ export const styles = stylex.create({
     paddingBottom: spacing.space15,
     paddingLeft: spacing.space2,
     paddingRight: spacing.space2,
-    fontSize: fontSizes.bodyMd,
+    fontSize: fontSizes.captionMd,
     gap: spacing.space15,
   },
   sizeLarge: {
@@ -46,7 +47,7 @@ export const styles = stylex.create({
     paddingBottom: spacing.space2,
     paddingLeft: spacing.space3,
     paddingRight: spacing.space3,
-    fontSize: fontSizes.bodyLg,
+    fontSize: fontSizes.captionLg,
     gap: spacing.space2,
   },
 
@@ -61,16 +62,16 @@ export const styles = stylex.create({
     flexShrink: 0,
   },
   iconSmall: {
-    width: fontSizes.bodySm,
-    height: fontSizes.bodySm,
+    width: fontSizes.captionSm,
+    height: fontSizes.captionSm,
   },
   iconMedium: {
-    width: fontSizes.bodyMd,
-    height: fontSizes.bodyMd,
+    width: fontSizes.captionMd,
+    height: fontSizes.captionMd,
   },
   iconLarge: {
-    width: fontSizes.bodyLg,
-    height: fontSizes.bodyLg,
+    width: fontSizes.captionLg,
+    height: fontSizes.captionLg,
   },
 
   // Tones
@@ -95,14 +96,19 @@ export const styles = stylex.create({
     color: colors.textInformation,
   },
   neutral: {
-    backgroundColor: colors.fillWeaker,
+    backgroundColor: colors.backgroundSunken,
     borderColor: colors.strokeWeak,
-    color: colors.textStrong,
+    color: colors.textWeak,
   },
   brand: {
     backgroundColor: colors.fillBrandWeak,
     borderColor: colors.strokeBrandWeak,
     color: colors.textBrand,
+  },
+  inverse: {
+    backgroundColor: colors.fillStrong,
+    borderColor: 'transparent',
+    color: colors.textInverseStrong,
   },
 
   // Icon tones
@@ -112,4 +118,5 @@ export const styles = stylex.create({
   icon_information: { color: colors.iconInformation },
   icon_neutral: { color: colors.iconNeutral },
   icon_brand: { color: colors.iconBrand },
+  icon_inverse: { color: colors.iconInverseStrong },
 });

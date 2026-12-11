@@ -34,13 +34,14 @@ export const styles = stylex.create({
   inverseStrong: { color: colors.textInverseStrong },
   inverseWeak: { color: colors.textInverseWeak },
 
-  // Display Variants (Source Serif 4)
+  // Display Variants (Newsreader — Roman Only)
   displayLg: {
     fontFamily: fonts.serif,
     fontSize: fontSizes.displayLg,
     lineHeight: lineHeights.displayLg,
     letterSpacing: letterSpacings.displayLg,
     fontWeight: fontWeights.regular,
+    fontStyle: 'normal',
   },
   displayMd: {
     fontFamily: fonts.serif,
@@ -48,6 +49,7 @@ export const styles = stylex.create({
     lineHeight: lineHeights.displayMd,
     letterSpacing: letterSpacings.displayMd,
     fontWeight: fontWeights.regular,
+    fontStyle: 'normal',
   },
   displaySm: {
     fontFamily: fonts.serif,
@@ -55,49 +57,56 @@ export const styles = stylex.create({
     lineHeight: lineHeights.displaySm,
     letterSpacing: letterSpacings.displaySm,
     fontWeight: fontWeights.regular,
+    fontStyle: 'normal',
   },
 
-  // Heading Variants (Source Sans 3)
+  // Heading Variants (Geist — Roman Only)
   h1: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h1,
     lineHeight: lineHeights.h1,
     letterSpacing: letterSpacings.h1,
-    fontWeight: fontWeights.regular,
+    fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
   h2: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h2,
     lineHeight: lineHeights.h2,
     letterSpacing: letterSpacings.h2,
-    fontWeight: fontWeights.regular,
+    fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
   h3: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h3,
     lineHeight: lineHeights.h3,
     fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
   h4: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h4,
     lineHeight: lineHeights.h4,
     fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
   h5: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h5,
     lineHeight: lineHeights.h5,
     fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
   h6: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.h6,
     lineHeight: lineHeights.h6,
     fontWeight: fontWeights.medium,
+    fontStyle: 'normal',
   },
 
-  // Body Variants (Source Sans 3)
+  // Body Variants (Geist)
   bodyLg: {
     fontFamily: fonts.sans,
     fontSize: fontSizes.bodyLg,
@@ -117,13 +126,14 @@ export const styles = stylex.create({
     fontWeight: fontWeights.regular,
   },
 
-  // Caption Variants (Source Code Pro - Mono)
+  // Caption Variants (Geist Mono — Telemetry / Tabular Nums)
   captionLg: {
     fontFamily: fonts.mono,
     fontSize: fontSizes.captionLg,
     lineHeight: lineHeights.captionLg,
     letterSpacing: letterSpacings.caption,
     fontWeight: fontWeights.regular,
+    fontVariantNumeric: 'tabular-nums',
   },
   captionMd: {
     fontFamily: fonts.mono,
@@ -131,6 +141,7 @@ export const styles = stylex.create({
     lineHeight: lineHeights.captionMd,
     letterSpacing: letterSpacings.caption,
     fontWeight: fontWeights.regular,
+    fontVariantNumeric: 'tabular-nums',
   },
   captionSm: {
     fontFamily: fonts.mono,
@@ -138,5 +149,6 @@ export const styles = stylex.create({
     lineHeight: lineHeights.captionSm,
     letterSpacing: letterSpacings.caption,
     fontWeight: fontWeights.regular,
+    fontVariantNumeric: 'tabular-nums',
   },
 });

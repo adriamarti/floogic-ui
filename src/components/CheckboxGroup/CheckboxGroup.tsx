@@ -10,6 +10,9 @@ import { mergeStyles } from '../../utils/mergeStyles';
 // Context
 // ---------------------------------------------------------------------------
 
+export type CheckboxGroupLayout = 'horizontal' | 'vertical';
+export type CheckboxGroupVariant = 'plain' | 'card';
+
 type CheckboxGroupContextValue = {
   id: string;
   value: string[];
@@ -17,6 +20,7 @@ type CheckboxGroupContextValue = {
   invalid: boolean;
   required: boolean;
   disabled: boolean;
+  variant: CheckboxGroupVariant;
 };
 
 const CheckboxGroupContext = createContext<CheckboxGroupContextValue | undefined>(undefined);
@@ -33,8 +37,6 @@ const useCheckboxGroupContext = () => {
 // Components
 // ---------------------------------------------------------------------------
 
-export type CheckboxGroupLayout = 'horizontal' | 'vertical';
-
 export interface CheckboxGroupProps extends React.ComponentPropsWithoutRef<'div'> {
   value?: string[];
   defaultValue?: string[];
@@ -43,25 +45,30 @@ export interface CheckboxGroupProps extends React.ComponentPropsWithoutRef<'div'
   required?: boolean;
   disabled?: boolean;
   layout?: CheckboxGroupLayout;
+  variant?: CheckboxGroupVariant;
   stylex?: stylex.StyleXStyles;
 }
 
 const CheckboxGroupRoot = forwardRef<HTMLDivElement, CheckboxGroupProps>(
-  ({ 
-    value: controlledValue, 
-    defaultValue = [], 
-    onValueChange, 
-    invalid = false, 
-    required = false, 
-    disabled = false, 
-    layout = 'vertical',
-    stylex: stylexProp, 
-    className,
-    style,
-    children,
-    role = 'group',
-    ...props 
-  }, ref) => {
+  (
+    {
+      value: controlledValue,
+      defaultValue = [],
+      onValueChange,
+      invalid = false,
+      required = false,
+      disabled = false,
+      layout = 'vertical',
+      variant = 'plain',
+      stylex: stylexProp,
+      className,
+      style,
+      children,
+      role = 'group',
+      ...props
+    },
+    ref
+  ) => {
     const generatedId = useId();
     const [uncontrolledValue, setUncontrolledValue] = useState<string[]>(defaultValue);
     const isControlled = controlledValue !== undefined;
@@ -82,7 +89,13 @@ const CheckboxGroupRoot = forwardRef<HTMLDivElement, CheckboxGroupProps>(
       } else {
         if (currentItemsGroup.length > 0) {
           groupedChildren.push(
-            <div key={`group-${groupedChildren.length}`} {...stylex.props(styles.itemsGroup, layout === 'horizontal' ? styles.layoutHorizontal : styles.layoutVertical)}>
+            <div
+              key={`group-${groupedChildren.length}`}
+              {...stylex.props(
+                styles.itemsGroup,
+                layout === 'horizontal' ? styles.layoutHorizontal : styles.layoutVertical
+              )}
+            >
               {currentItemsGroup}
             </div>
           );
@@ -94,24 +107,33 @@ const CheckboxGroupRoot = forwardRef<HTMLDivElement, CheckboxGroupProps>(
 
     if (currentItemsGroup.length > 0) {
       groupedChildren.push(
-        <div key={`group-${groupedChildren.length}`} {...stylex.props(styles.itemsGroup, layout === 'horizontal' ? styles.layoutHorizontal : styles.layoutVertical)}>
+        <div
+          key={`group-${groupedChildren.length}`}
+          {...stylex.props(
+            styles.itemsGroup,
+            layout === 'horizontal' ? styles.layoutHorizontal : styles.layoutVertical
+          )}
+        >
           {currentItemsGroup}
         </div>
       );
     }
 
     return (
-      <CheckboxGroupContext.Provider value={{
-        id: generatedId,
-        value,
-        onValueChange: handleValueChange,
-        invalid,
-        required,
-        disabled,
-      }}>
-        <div 
-          ref={ref} 
-          role={role} 
+      <CheckboxGroupContext.Provider
+        value={{
+          id: generatedId,
+          value,
+          onValueChange: handleValueChange,
+          invalid,
+          required,
+          disabled,
+          variant,
+        }}
+      >
+        <div
+          ref={ref}
+          role={role}
           aria-labelledby={`${generatedId}-label`}
           {...props}
           {...mergeStyles(stylex.props(styles.root, stylexProp), className, style)}
@@ -142,9 +164,7 @@ const Label = forwardRef<HTMLLabelElement, CheckboxGroupLabelProps>(
           {...mergeStyles(stylex.props(styles.label, stylexProp), className, style)}
         >
           {children}
-          {context.required && (
-            <span {...stylex.props(styles.requiredAsterisk)}> *</span>
-          )}
+          {context.required && <span {...stylex.props(styles.requiredAsterisk)}> *</span>}
         </label>
       </div>
     );
@@ -163,10 +183,10 @@ const Hint = forwardRef<HTMLDivElement, CheckboxGroupHintProps>(
     const context = useCheckboxGroupContext();
     if (context.invalid) return null;
     return (
-      <div 
-        ref={ref} 
+      <div
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.hint, stylexProp), className, style)} 
+        {...mergeStyles(stylex.props(styles.hint, stylexProp), className, style)}
       >
         {children}
       </div>
@@ -186,14 +206,12 @@ const ErrorMessage = forwardRef<HTMLDivElement, CheckboxGroupErrorProps>(
     const context = useCheckboxGroupContext();
     if (!context.invalid) return null;
     return (
-      <div 
-        ref={ref} 
+      <div
+        ref={ref}
         {...props}
         {...mergeStyles(stylex.props(styles.errorContainer, stylexProp), className, style)}
       >
-        <span {...stylex.props(styles.errorText)}>
-          {children}
-        </span>
+        <span {...stylex.props(styles.errorText)}>{children}</span>
       </div>
     );
   }
@@ -202,7 +220,11 @@ ErrorMessage.displayName = 'CheckboxGroup.Error';
 
 // ---------------------------------------------------------------------------
 
-export interface CheckboxGroupItemProps extends Omit<React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>, 'checked' | 'onCheckedChange'> {
+export interface CheckboxGroupItemProps
+  extends Omit<
+    React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root>,
+    'checked' | 'onCheckedChange'
+  > {
   value: string;
   stylex?: stylex.StyleXStyles;
 }
@@ -211,7 +233,7 @@ const Item = forwardRef<HTMLButtonElement, CheckboxGroupItemProps>(
   ({ children, value, stylex: stylexProp, className, style, disabled, ...props }, ref) => {
     const context = useCheckboxGroupContext();
     const id = `${context.id}-item-${value}`;
-    
+
     const isChecked = context.value.includes(value);
     const isDisabled = context.disabled || disabled;
 
@@ -219,43 +241,66 @@ const Item = forwardRef<HTMLButtonElement, CheckboxGroupItemProps>(
       if (checked === true) {
         context.onValueChange([...context.value, value]);
       } else {
-        context.onValueChange(context.value.filter(v => v !== value));
+        context.onValueChange(context.value.filter((v) => v !== value));
       }
     };
 
-    return (
-      <div {...stylex.props(styles.itemContainer)}>
-        <CheckboxPrimitive.Root
-          ref={ref}
-          id={id}
-          checked={isChecked}
-          onCheckedChange={handleCheckedChange}
-          disabled={isDisabled}
-          {...props}
-          {...mergeStyles(
-            stylex.props(
-              styles.checkboxRoot,
-              styles.checkboxControl,
-              isChecked && styles.checkboxRootChecked,
-              context.invalid && !isChecked && styles.checkboxRootInvalid,
-              isDisabled && styles.checkboxRootDisabled,
-              stylexProp
-            ),
-            className,
-            style
+    const checkboxControl = (
+      <CheckboxPrimitive.Root
+        ref={ref}
+        id={id}
+        checked={isChecked}
+        onCheckedChange={handleCheckedChange}
+        disabled={isDisabled}
+        {...props}
+        {...mergeStyles(
+          stylex.props(
+            styles.checkboxRoot,
+            styles.checkboxControl,
+            isChecked && styles.checkboxRootChecked,
+            context.invalid && !isChecked && styles.checkboxRootInvalid,
+            isDisabled && styles.checkboxRootDisabled,
+            stylexProp
+          ),
+          className,
+          style
+        )}
+      >
+        <CheckboxPrimitive.Indicator {...stylex.props(styles.indicator)}>
+          <Check size={11} strokeWidth={3} />
+        </CheckboxPrimitive.Indicator>
+      </CheckboxPrimitive.Root>
+    );
+
+    if (context.variant === 'card') {
+      return (
+        <LabelPrimitive.Root
+          htmlFor={id}
+          data-state={isChecked ? 'checked' : 'unchecked'}
+          {...stylex.props(
+            styles.itemCard,
+            isChecked && styles.itemCardChecked,
+            context.invalid && !isChecked && styles.itemCardInvalid,
+            isDisabled && styles.itemCardDisabled
           )}
         >
-          <CheckboxPrimitive.Indicator {...stylex.props(styles.indicator)}>
-            <Check size={10} strokeWidth={3} />
-          </CheckboxPrimitive.Indicator>
-        </CheckboxPrimitive.Root>
+          {checkboxControl}
+          {children && (
+            <span {...stylex.props(styles.itemLabel, isDisabled && styles.itemLabelDisabled)}>
+              {children}
+            </span>
+          )}
+        </LabelPrimitive.Root>
+      );
+    }
+
+    return (
+      <div {...stylex.props(styles.itemContainer)}>
+        {checkboxControl}
         {children && (
           <LabelPrimitive.Root
             htmlFor={id}
-            {...stylex.props(
-              styles.itemLabel,
-              isDisabled && styles.itemLabelDisabled
-            )}
+            {...stylex.props(styles.itemLabel, isDisabled && styles.itemLabelDisabled)}
           >
             {children}
           </LabelPrimitive.Root>
@@ -272,5 +317,5 @@ export const CheckboxGroup = Object.assign(CheckboxGroupRoot, {
   Label,
   Hint,
   Error: ErrorMessage,
-  Item
+  Item,
 });

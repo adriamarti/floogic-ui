@@ -7,7 +7,7 @@ import { mergeStyles } from '../../utils/mergeStyles';
 // Context
 // ---------------------------------------------------------------------------
 
-export type BadgeTone = 'error' | 'warning' | 'success' | 'information' | 'neutral' | 'brand';
+export type BadgeTone = 'error' | 'warning' | 'success' | 'information' | 'neutral' | 'brand' | 'inverse';
 export type BadgeSize = 'small' | 'medium' | 'large';
 
 interface BadgeContextValue {

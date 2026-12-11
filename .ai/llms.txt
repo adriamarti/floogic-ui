@@ -21,7 +21,7 @@ Never use hardcoded pixel values, hex colors, or raw fonts. Always import and us
 - **Unified Import (Recommended)**: `import { colors, spacing, shape, borders, fonts, fontSizes, fontWeights, elevation, durations, easings } from '@floogic/ui/tokens';`
 - **Root Import**: `import { colors, spacing, shape } from '@floogic/ui';`
 - **Granular Subpaths**: `import { colors } from '@floogic/ui/tokens/colors.stylex';`
-- **Examples**: `colors.fillBrandStrong`, `spacing.space4`, `shape.radiusMd`, `borders.hairline`, `fontSizes.body`.
+- **Examples**: `colors.fillStrong`, `colors.accent`, `colors.backgroundInput`, `spacing.space4`, `shape.radiusMd`, `borders.hairline`, `fontSizes.bodyMd`.
 
 ### 4. Mandatory Imports & Setup
 Be sure to include the generated StyleX CSS file at application entry point:
@@ -32,17 +32,26 @@ import { Button, Card, Modal, colors, spacing } from '@floogic/ui';
 
 ---
 
+## Visual Constitution (`DESIGN.md`)
+
+- **Palette**: Warm Alabaster (`#FAF9F5`) / Warm Espresso (`#161412`, `#1D1A17`, `#25211D`, `#141210`), Vermilion accent (`#FF4D1C` light / `#FF5D32` dark, `#C9330A` AA brand text/fill), Sage success, Warm Amber warning, Deep Crimson error, Slate Petrol info.
+- **Typography**: `Newsreader` (`fonts.serif`, display 400 roman-only), `Geist` (`fonts.sans`, UI & headings), `Geist Mono` (`fonts.mono`, telemetry/badges with `tabular-nums`).
+- **Primary Button**: Defaults to ink-on-paper (`tone="neutral"` → `colors.fillStrong` / `colors.textInverseStrong`). Use `tone="brand"` explicitly for vermilion accent CTAs.
+
+---
+
 ## Token Reference
 
 | Token Group | Export Name | Sample Keys |
 | :--- | :--- | :--- |
-| **Colors** | `colors` | `backgroundBase`, `backgroundRaised`, `fillBrandStrong`, `fillNeutralWeak`, `textStrong`, `textWeak`, `strokeWeak`, `statusError` |
+| **Colors** | `colors` | `backgroundBase`, `backgroundRaised`, `backgroundOverlay`, `backgroundSunken`, `backgroundInput`, `fillStrong`, `fillBrandStrong`, `accent`, `focus`, `textStrong`, `textWeak`, `strokeWeak`, `textError` |
 | **Spacing** | `spacing` | `space1` (4px), `space2` (8px), `space3` (12px), `space4` (16px), `space6` (24px), `space8` (32px) |
-| **Shape / Radius** | `shape` | `radiusNone`, `radiusSm`, `radiusMd`, `radiusLg`, `radiusFull` |
-| **Borders** | `borders` | `hairline`, `medium`, `thick`, `accent` |
-| **Typography** | `fonts`, `fontSizes`, `fontWeights` | `fonts.sans`, `fontSizes.h1` to `h6`, `fontSizes.body`, `fontWeights.medium`, `semiBold`, `bold` |
-| **Elevation** | `elevation` | `elev1`, `elev2`, `elev3` |
-| **Motion** | `durations`, `easings` | `durations.fast`, `easings.standard` |
+| **Shape / Radius** | `shape` | `radius0` (0px), `radiusSm` (5px), `radiusMd` (8px), `radiusLg` (12px), `radiusXl` (16px), `radiusFull` |
+| **Borders** | `borders` | `hairline` (1px), `medium` (2px), `accent` (4px) |
+| **Typography** | `fonts`, `fontSizes`, `fontWeights`, `lineHeights`, `letterSpacings` | `fonts.serif` (`Newsreader`), `fonts.sans` (`Geist`), `fonts.mono` (`Geist Mono`), `fontSizes.displayLg` to `captionSm`, `fontWeights.regular` to `black` |
+| **Elevation** | `elevation` | `elev1`, `elev2`, `elev3`, `elev4` (warm espresso shadows) |
+| **Motion** | `durations`, `easings` | `durations.fast` (140ms), `durations.base` (240ms), `durations.slow` (380ms), `easings.standard` (`cubic-bezier(0.22, 1, 0.36, 1)`) |
+| **Layout** | `layout` | `containerMaxWidth` (1360px), `gridGutter` (24px) |
 
 ---
 
@@ -81,7 +90,7 @@ import { Button, Card, Modal, colors, spacing } from '@floogic/ui';
 - **TextInput**: `<TextInput.Label>`, `<TextInput.Field>`
 - **Toast**: `<Toast.Title>`, `<Toast.Description>`, `<Toast.Action>`, `<Toast.Close />`
 - **Tooltip**: `<Tooltip.Trigger>`, `<Tooltip.Content>`
-- **Typography**: `<Typography variant="h1"|"h2"|"h3"|"body"|"caption">`
+- **Typography**: `<Typography variant="displayLg"|"displayMd"|"displaySm"|"h1".."h6"|"bodyLg"|"bodyMd"|"bodySm"|"captionLg"|"captionMd"|"captionSm">`
 
 ---
 

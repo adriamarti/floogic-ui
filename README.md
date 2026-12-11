@@ -200,6 +200,77 @@ For complete AI integration documentation, read [.ai/README.md](./.ai/README.md)
 
 ---
 
+## Local Development & Contributing
+
+Want to develop locally or contribute to `@floogic/ui`? This repository includes a lightweight, dev-only Vite playground (`playground/`) to visually inspect components and design tokens with instant HMR.
+
+> **Note**: The playground (`playground/` and `vite.playground.config.ts`) is strictly for local development and is completely excluded from `dist/` and the published NPM package.
+
+### 1. Install dependencies
+
+```bash
+yarn install
+```
+
+### 2. Launch the Dev Playground
+
+```bash
+yarn dev
+```
+
+This starts the local playground at `http://localhost:5173` with:
+- **All Components (Kitchen Sink):** inspect all components on a single page—ideal when modifying global tokens (colors, spacing, typography, radii) to catch visual regressions immediately.
+- **Component Views:** filter and isolate any component from the sidebar (press `/` to focus search).
+- **Design Tokens Explorer:** live swatches for every StyleX color, typography, spacing, shape, and elevation token.
+- **Theme & Viewport Controls:** toggle **System / Light / Dark** themes (including Radix portals) and switch between **Full**, **768px**, and **390px** preview widths.
+- **Sandbox:** edit `playground/views/SandboxView.tsx` for quick ad-hoc experiments or bug reproductions.
+
+### 3. Adding a Demo for a New Component
+
+Demos in `playground/demos/*.demo.tsx` are auto-discovered. When adding a new component, create `playground/demos/MyComponent.demo.tsx`:
+
+```tsx
+import React from 'react';
+import { MyComponent } from '@floogic/ui';
+import { DemoGroup, DemoRow } from '../components/DemoSection';
+import type { DemoMeta } from '../types';
+
+export const meta: DemoMeta = {
+  id: 'my-component',
+  title: 'MyComponent',
+  category: 'Data Display',
+  description: 'Short summary of what this demo covers.',
+};
+
+export default function MyComponentDemo() {
+  return (
+    <DemoGroup label="Default">
+      <DemoRow>
+        <MyComponent />
+      </DemoRow>
+    </DemoGroup>
+  );
+}
+```
+
+### 4. Tests & Build Verification
+
+```bash
+# Run unit tests (Vitest + Testing Library)
+yarn test
+
+# Run tests in watch mode
+yarn test:watch
+
+# Typecheck the dev playground
+yarn typecheck:playground
+
+# Build the library bundle, declarations, and AI metadata
+yarn build
+```
+
+---
+
 ## 🚀 Versioning & Release Process
 
 `@floogic/ui` uses **Changesets** and **GitHub Actions** for automated Semantic Versioning (SemVer) and releases.

@@ -1,7 +1,7 @@
 {
   "name": "@floogic/ui",
   "description": "Token-driven React Design System built with StyleX and Radix UI Primitives",
-  "generatedAt": "2026-10-04T10:09:29.118Z",
+  "generatedAt": "2026-12-11T16:05:04.558Z",
   "components": [
     {
       "name": "Accordion",
@@ -450,6 +450,7 @@
           "props": [
             "stylex?: stylex.StyleXStyles",
             "layout?: CardLayout",
+            "surface?: CardSurface",
             "as?: React.ElementType",
             "reactive?: boolean",
             "href?: string",
@@ -522,6 +523,7 @@
             "required?: boolean",
             "disabled?: boolean",
             "layout?: CheckboxGroupLayout",
+            "variant?: CheckboxGroupVariant",
             "stylex?: stylex.StyleXStyles"
           ]
         },
@@ -963,6 +965,7 @@
             "required?: boolean",
             "disabled?: boolean",
             "layout?: RadioGroupLayout",
+            "variant?: RadioGroupVariant",
             "stylex?: stylex.StyleXStyles"
           ]
         },

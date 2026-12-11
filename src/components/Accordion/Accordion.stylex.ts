@@ -1,22 +1,25 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '../../tokens/colors.stylex';
 import { spacing } from '../../tokens/spacing.stylex';
-import { fonts, fontSizes, fontWeights } from '../../tokens/typography.stylex';
+import { shape } from '../../tokens/shape.stylex';
+import { fonts, fontSizes, fontWeights, lineHeights } from '../../tokens/typography.stylex';
 import { borders } from '../../tokens/borders.stylex';
 import { durations, easings } from '../../tokens/motion.stylex';
 
 export const styles = stylex.create({
   root: {
     width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing.space2,
   },
   item: {
     overflow: 'hidden',
-    borderBottomWidth: borders.hairline,
-    borderBottomStyle: 'solid',
-    borderBottomColor: colors.strokeWeak,
-    ':last-child': {
-      borderBottomWidth: 0,
-    },
+    backgroundColor: colors.backgroundRaised,
+    borderWidth: borders.hairline,
+    borderStyle: 'solid',
+    borderColor: colors.strokeWeak,
+    borderRadius: shape.radiusLg,
   },
   header: {
     display: 'flex',
@@ -40,37 +43,37 @@ export const styles = stylex.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: spacing.space3,
     borderWidth: 0,
     cursor: 'pointer',
+    textAlign: 'left',
     transitionProperty: 'background-color, color',
-    transitionDuration: durations.fast,
+    transitionDuration: durations.base,
     transitionTimingFunction: easings.standard,
-    
-    // States
     ':focus-visible': {
       outlineWidth: borders.medium,
       outlineStyle: 'solid',
       outlineColor: colors.focus,
-      outlineOffset: '-2px', // Inset outline so it doesn't clip
-    },
-    ':hover': {
-      textDecoration: 'underline',
+      outlineOffset: '-2px',
     },
     '[data-disabled]': {
       opacity: 0.5,
       cursor: 'not-allowed',
     },
   },
-  chevron: {
+  indicator: {
+    fontFamily: fonts.mono,
+    fontSize: fontSizes.bodyMd,
+    fontWeight: fontWeights.regular,
+    lineHeight: 1,
     color: colors.textWeak,
-    transitionProperty: 'transform',
-    transitionDuration: durations.fast,
-    transitionTimingFunction: easings.standard,
+    flexShrink: 0,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
     width: spacing.space4,
     height: spacing.space4,
-    '[data-state="open"]': {
-      transform: 'rotate(180deg)',
-    },
+    userSelect: 'none',
   },
   content: {
     overflow: 'hidden',
@@ -78,12 +81,12 @@ export const styles = stylex.create({
     fontSize: fontSizes.bodyMd,
     color: colors.textWeak,
     backgroundColor: 'transparent',
-    lineHeight: 1.5,
+    lineHeight: lineHeights.bodyMd,
   },
   contentInner: {
-    paddingTop: spacing.space2,
-    paddingBottom: spacing.space5,
+    paddingTop: spacing.space1,
+    paddingBottom: spacing.space4,
     paddingLeft: spacing.space4,
     paddingRight: spacing.space4,
-  }
+  },
 });

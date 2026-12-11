@@ -36,7 +36,10 @@ export const styles = stylex.create({
     inset: 0,
     zIndex: 1000,
     animationName: overlayShow,
-    animationDuration: durations.base,
+    animationDuration: {
+      default: durations.base,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
     animationTimingFunction: easings.standard,
   },
   content: {
@@ -45,7 +48,7 @@ export const styles = stylex.create({
     zIndex: 1000,
     display: 'flex',
     flexDirection: 'column',
-    boxShadow: elevation.elev3,
+    boxShadow: elevation.elev4,
   },
   
   // Position Variants
@@ -56,9 +59,15 @@ export const styles = stylex.create({
     borderLeftStyle: 'solid',
     borderLeftWidth: borders.hairline,
     borderLeftColor: colors.strokeWeak,
-    animationName: slideInRight,
-    animationDuration: durations.base,
-    animationTimingFunction: easings.decelerate,
+    animationName: {
+      default: slideInRight,
+      '@media (prefers-reduced-motion: reduce)': overlayShow,
+    },
+    animationDuration: {
+      default: durations.slow,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
+    animationTimingFunction: easings.standard,
   },
   positionLeft: {
     top: 0,
@@ -67,9 +76,15 @@ export const styles = stylex.create({
     borderRightStyle: 'solid',
     borderRightWidth: borders.hairline,
     borderRightColor: colors.strokeWeak,
-    animationName: slideInLeft,
-    animationDuration: durations.base,
-    animationTimingFunction: easings.decelerate,
+    animationName: {
+      default: slideInLeft,
+      '@media (prefers-reduced-motion: reduce)': overlayShow,
+    },
+    animationDuration: {
+      default: durations.slow,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
+    animationTimingFunction: easings.standard,
   },
   positionTop: {
     top: 0,
@@ -78,9 +93,15 @@ export const styles = stylex.create({
     borderBottomStyle: 'solid',
     borderBottomWidth: borders.hairline,
     borderBottomColor: colors.strokeWeak,
-    animationName: slideInTop,
-    animationDuration: durations.base,
-    animationTimingFunction: easings.decelerate,
+    animationName: {
+      default: slideInTop,
+      '@media (prefers-reduced-motion: reduce)': overlayShow,
+    },
+    animationDuration: {
+      default: durations.slow,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
+    animationTimingFunction: easings.standard,
   },
   positionBottom: {
     bottom: 0,
@@ -89,9 +110,15 @@ export const styles = stylex.create({
     borderTopStyle: 'solid',
     borderTopWidth: borders.hairline,
     borderTopColor: colors.strokeWeak,
-    animationName: slideInBottom,
-    animationDuration: durations.base,
-    animationTimingFunction: easings.decelerate,
+    animationName: {
+      default: slideInBottom,
+      '@media (prefers-reduced-motion: reduce)': overlayShow,
+    },
+    animationDuration: {
+      default: durations.slow,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
+    animationTimingFunction: easings.standard,
   },
 
   // Size Variants (applied based on position)
