@@ -25,7 +25,10 @@ export const styles = stylex.create({
     inset: 0,
     zIndex: 1000,
     animationName: overlayShow,
-    animationDuration: durations.base,
+    animationDuration: {
+      default: durations.base,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
     animationTimingFunction: easings.standard,
   },
   content: {
@@ -34,16 +37,25 @@ export const styles = stylex.create({
     zIndex: 1000,
     display: 'flex',
     flexDirection: 'column',
-    boxShadow: elevation.elev3,
+    borderWidth: borders.hairline,
+    borderStyle: 'solid',
+    borderColor: colors.strokeWeak,
+    boxShadow: elevation.elev4,
     
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    borderRadius: shape.radiusLg,
+    borderRadius: shape.radiusXl,
     maxHeight: '85vh',
-    animationName: contentShow,
-    animationDuration: durations.base,
-    animationTimingFunction: easings.decelerate,
+    animationName: {
+      default: contentShow,
+      '@media (prefers-reduced-motion: reduce)': overlayShow,
+    },
+    animationDuration: {
+      default: durations.slow,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
+    animationTimingFunction: easings.standard,
   },
 
   // Size Variants

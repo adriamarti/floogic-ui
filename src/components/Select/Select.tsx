@@ -185,7 +185,7 @@ export const SelectLabel = React.forwardRef<HTMLLabelElement, SelectLabelProps>(
         <label
           ref={ref}
           id={`${context.id}-label`}
-          htmlFor={`${context.id}-trigger`}
+          htmlFor={context.id}
           {...props}
           {...mergeStyles(stylex.props(styles.label, stylexProp), className, style)}
         >

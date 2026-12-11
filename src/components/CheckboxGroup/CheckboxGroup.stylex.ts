@@ -4,6 +4,9 @@ import { borders } from '../../tokens/borders.stylex';
 import { shape } from '../../tokens/shape.stylex';
 import { fonts, fontSizes, fontWeights, lineHeights } from '../../tokens/typography.stylex';
 import { spacing } from '../../tokens/spacing.stylex';
+import { durations, easings } from '../../tokens/motion.stylex';
+
+const DARK = '@media (prefers-color-scheme: dark)';
 
 export const styles = stylex.create({
   root: {
@@ -19,18 +22,18 @@ export const styles = stylex.create({
   },
   label: {
     fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
+    fontSize: fontSizes.captionLg,
+    lineHeight: lineHeights.captionLg,
     fontWeight: fontWeights.medium,
     color: colors.textStrong,
   },
   requiredAsterisk: {
-    color: colors.textError,
+    color: colors.accent,
   },
   hint: {
     fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
+    fontSize: fontSizes.captionMd,
+    lineHeight: lineHeights.captionMd,
     fontWeight: fontWeights.regular,
     color: colors.textWeak,
   },
@@ -46,9 +49,9 @@ export const styles = stylex.create({
   },
   errorText: {
     fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
-    fontWeight: fontWeights.regular,
+    fontSize: fontSizes.captionMd,
+    lineHeight: lineHeights.captionMd,
+    fontWeight: fontWeights.medium,
     color: colors.textError,
   },
   group: {
@@ -74,23 +77,69 @@ export const styles = stylex.create({
     alignItems: 'center',
     gap: spacing.space2,
   },
+  itemCard: {
+    boxSizing: 'border-box',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    paddingTop: '10px',
+    paddingBottom: '10px',
+    paddingLeft: '14px',
+    paddingRight: '14px',
+    borderRadius: shape.radiusLg,
+    borderWidth: borders.hairline,
+    borderStyle: 'solid',
+    borderColor: {
+      default: colors.strokeWeak,
+      ':hover': colors.strokeStrong,
+    },
+    backgroundColor: colors.backgroundField,
+    cursor: 'pointer',
+    transitionProperty: 'border-color, background-color',
+    transitionDuration: durations.fast,
+    transitionTimingFunction: easings.standard,
+  },
+  itemCardChecked: {
+    borderColor: {
+      default: 'rgba(255, 77, 28, 0.55)',
+      ':hover': {
+        default: 'rgba(255, 77, 28, 0.55)',
+        [DARK]: 'rgba(255, 93, 50, 0.55)',
+      },
+      [DARK]: 'rgba(255, 93, 50, 0.55)',
+    },
+    backgroundColor: {
+      default: 'rgba(255, 77, 28, 0.04)',
+      [DARK]: 'rgba(255, 93, 50, 0.07)',
+    },
+  },
+  itemCardInvalid: {
+    borderColor: {
+      default: colors.strokeErrorStrong,
+      ':hover': colors.strokeErrorStrong,
+    },
+  },
+  itemCardDisabled: {
+    opacity: 0.5,
+    pointerEvents: 'none',
+    cursor: 'not-allowed',
+  },
   checkboxRoot: {
     all: 'unset',
+    boxSizing: 'border-box',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: borders.hairline,
+    flexShrink: 0,
+    borderWidth: '1.5px',
     borderStyle: 'solid',
     borderRadius: shape.radiusSm,
     cursor: 'pointer',
-    backgroundColor: {
-      default: 'transparent',
-      ':hover': colors.fillWeak,
-    },
-    borderColor: {
-      default: colors.strokeStrong,
-      ':hover': colors.strokeStrong,
-    },
+    backgroundColor: colors.backgroundField,
+    borderColor: colors.strokeStrong,
+    transitionProperty: 'border-color, background-color',
+    transitionDuration: durations.fast,
+    transitionTimingFunction: easings.standard,
     ':focus-visible': {
       outlineWidth: borders.medium,
       outlineStyle: 'solid',
@@ -103,18 +152,12 @@ export const styles = stylex.create({
     height: spacing.space4,
   },
   checkboxRootChecked: {
-    backgroundColor: {
-      default: colors.fillBrandStrong,
-      ':hover': colors.fillBrandStrong,
-    },
-    borderColor: {
-      default: colors.fillBrandStrong,
-      ':hover': colors.fillBrandStrong,
-    },
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   checkboxRootInvalid: {
     borderColor: colors.strokeErrorStrong,
-    backgroundColor: colors.fillErrorWeak,
+    backgroundColor: colors.backgroundField,
   },
   checkboxRootDisabled: {
     opacity: 0.5,
@@ -123,7 +166,7 @@ export const styles = stylex.create({
     borderColor: colors.strokeDisabled,
   },
   indicator: {
-    color: colors.textInverseStrong,
+    color: '#FFFFFF',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

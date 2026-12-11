@@ -23,11 +23,16 @@ const slideLeftAndFade = stylex.keyframes({
   to: { opacity: 1, transform: 'translateX(0)' },
 });
 
+const fadeOnly = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+});
+
 export const styles = stylex.create({
   content: {
     boxSizing: 'border-box',
-    backgroundColor: colors.backgroundRaised,
-    borderRadius: shape.radiusMd,
+    backgroundColor: colors.backgroundOverlay,
+    borderRadius: shape.radiusLg,
     paddingTop: spacing.space3,
     paddingBottom: spacing.space3,
     paddingLeft: spacing.space3,
@@ -37,20 +42,35 @@ export const styles = stylex.create({
     borderWidth: borders.hairline,
     borderColor: colors.strokeWeak,
     zIndex: 50,
-    animationDuration: durations.base,
+    animationDuration: {
+      default: durations.base,
+      '@media (prefers-reduced-motion: reduce)': durations.fast,
+    },
     animationTimingFunction: easings.standard,
     willChange: 'transform, opacity',
   },
   sideTop: {
-    animationName: slideUpAndFade,
+    animationName: {
+      default: slideUpAndFade,
+      '@media (prefers-reduced-motion: reduce)': fadeOnly,
+    },
   },
   sideRight: {
-    animationName: slideRightAndFade,
+    animationName: {
+      default: slideRightAndFade,
+      '@media (prefers-reduced-motion: reduce)': fadeOnly,
+    },
   },
   sideBottom: {
-    animationName: slideDownAndFade,
+    animationName: {
+      default: slideDownAndFade,
+      '@media (prefers-reduced-motion: reduce)': fadeOnly,
+    },
   },
   sideLeft: {
-    animationName: slideLeftAndFade,
+    animationName: {
+      default: slideLeftAndFade,
+      '@media (prefers-reduced-motion: reduce)': fadeOnly,
+    },
   }
 });

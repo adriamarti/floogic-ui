@@ -82,7 +82,7 @@ export const styles = stylex.create({
     all: 'unset',
     pointerEvents: 'auto',
     width: '100%',
-    backgroundColor: colors.backgroundRaised,
+    backgroundColor: colors.backgroundOverlay,
     borderRadius: shape.radiusMd,
     boxShadow: elevation.elev3,
     

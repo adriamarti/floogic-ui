@@ -3,8 +3,11 @@ import { colors } from '../../tokens/colors.stylex';
 import { spacing } from '../../tokens/spacing.stylex';
 import { shape } from '../../tokens/shape.stylex';
 import { borders } from '../../tokens/borders.stylex';
+import { elevation } from '../../tokens/elevation.stylex';
 import { fonts, fontSizes, fontWeights, lineHeights } from '../../tokens/typography.stylex';
 import { durations, easings } from '../../tokens/motion.stylex';
+
+const DARK = '@media (prefers-color-scheme: dark)';
 
 export const styles = stylex.create({
   root: {
@@ -19,78 +22,66 @@ export const styles = stylex.create({
     alignItems: 'center',
     flexShrink: 0,
     cursor: 'pointer',
-    borderStyle: 'solid',
-    borderWidth: borders.hairline,
+    borderWidth: 0,
+    borderStyle: 'none',
     borderRadius: shape.radiusFull,
-    transitionProperty: 'background-color, border-color',
+    transitionProperty: 'background-color',
     transitionDuration: durations.fast,
     transitionTimingFunction: easings.standard,
     boxSizing: 'border-box',
     padding: spacing.space05,
     width: spacing.space9,
     height: spacing.space5,
-    borderColor: {
-      default: colors.strokeStrong,
-      ':hover': colors.strokeStrong,
-    },
     backgroundColor: {
-      default: colors.backgroundBase,
-      ':hover': colors.fillWeak,
+      default: '#E5E3DC',
+      [DARK]: '#2A2521',
     },
     ':focus-visible': {
       outlineWidth: borders.medium,
       outlineStyle: 'solid',
       outlineColor: colors.focus,
       outlineOffset: spacing.space05,
-    }
+    },
   },
   trackChecked: {
-    borderColor: {
-      default: colors.fillBrandStrong,
-      ':hover': colors.fillBrandStrong,
-    },
-    backgroundColor: {
-      default: colors.fillBrandStrong,
-      ':hover': colors.fillBrandStrong,
-    },
+    backgroundColor: colors.accent,
   },
   trackDisabled: {
     opacity: 0.5,
     pointerEvents: 'none',
-    backgroundColor: colors.fillDisabled,
-    borderColor: colors.strokeDisabled,
   },
   thumb: {
     display: 'block',
     boxSizing: 'border-box',
     width: spacing.space4,
     height: spacing.space4,
-    backgroundColor: colors.backgroundBase,
-    borderStyle: 'solid',
-    borderWidth: borders.hairline,
-    borderColor: colors.strokeStrong,
+    backgroundColor: {
+      default: '#FFFFFF',
+      [DARK]: '#FAF9F5',
+    },
+    borderWidth: 0,
+    borderStyle: 'none',
     borderRadius: shape.radiusFull,
+    boxShadow: elevation.elev1,
     transform: 'translateX(0)',
-    transitionProperty: 'transform, background-color, border-color',
+    transitionProperty: 'transform, background-color',
     transitionDuration: durations.fast,
     transitionTimingFunction: easings.standard,
   },
   thumbChecked: {
-    backgroundColor: colors.backgroundBase,
-    borderColor: colors.backgroundBase,
     transform: 'translateX(16px)',
   },
   label: {
     fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
+    fontSize: fontSizes.captionLg,
+    lineHeight: lineHeights.captionLg,
     fontWeight: fontWeights.medium,
     color: colors.textStrong,
     userSelect: 'none',
     cursor: 'pointer',
   },
   requiredAsterisk: {
-    color: colors.textError,
+    color: colors.accent,
   },
   labelDisabled: {
     opacity: 0.5,

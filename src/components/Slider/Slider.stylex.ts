@@ -14,7 +14,7 @@ export const styles = stylex.create({
     gap: spacing.space1,
     width: '100%',
   },
-  
+
   header: {
     display: 'flex',
     alignItems: 'center',
@@ -24,17 +24,18 @@ export const styles = stylex.create({
 
   label: {
     fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
+    fontSize: fontSizes.captionLg,
+    lineHeight: lineHeights.captionLg,
     fontWeight: fontWeights.medium,
     color: colors.textStrong,
   },
 
   value: {
-    fontFamily: fonts.sans,
-    fontSize: fontSizes.bodyMd,
-    lineHeight: lineHeights.bodyMd,
+    fontFamily: fonts.mono,
+    fontSize: fontSizes.captionMd,
+    lineHeight: lineHeights.captionMd,
     fontWeight: fontWeights.regular,
+    fontVariantNumeric: 'tabular-nums',
     color: colors.textWeak,
   },
 
@@ -53,28 +54,29 @@ export const styles = stylex.create({
     position: 'relative',
     flexGrow: 1,
     borderRadius: shape.radiusFull,
-    height: spacing.space15,
+    height: spacing.space1,
     overflow: 'hidden',
   },
 
   range: {
     position: 'absolute',
-    backgroundColor: colors.fillBrandStrong,
+    backgroundColor: colors.accent,
     borderRadius: shape.radiusFull,
     height: '100%',
   },
 
   thumb: {
+    boxSizing: 'border-box',
     display: 'block',
-    width: spacing.space5,
-    height: spacing.space5,
-    backgroundColor: colors.backgroundRaised,
+    width: '18px',
+    height: '18px',
+    backgroundColor: '#FFFFFF',
     boxShadow: elevation.elev1,
-    borderWidth: borders.hairline,
+    borderWidth: borders.medium,
     borderStyle: 'solid',
-    borderColor: colors.strokeWeak,
+    borderColor: colors.textStrong,
     borderRadius: shape.radiusFull,
-    transitionProperty: 'box-shadow',
+    transitionProperty: 'box-shadow, transform',
     transitionDuration: durations.fast,
     transitionTimingFunction: easings.standard,
     outline: 'none',
@@ -83,7 +85,7 @@ export const styles = stylex.create({
     ':hover': {
       boxShadow: elevation.elev2,
     },
-    
+
     ':active': {
       cursor: 'grabbing',
     },

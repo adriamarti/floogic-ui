@@ -244,11 +244,17 @@ Add the export line to `src/index.ts`:
 export * from './components/NewComponent';
 ```
 
-### Step 5: Verification & Package Manager
+### Step 5: Add a Playground Demo (Optional, Recommended)
 
-Always verify compilation and type checks using **Yarn**:
+To visually verify your component across Light/Dark themes and viewports during development, add a matching `playground/demos/NewComponent.demo.tsx` file (auto-discovered by `yarn dev`). Playground files are dev-only and never emitted into `dist/`.
+
+### Step 6: Verification & Package Manager
+
+Always verify compilation, tests, and type checks using **Yarn**:
 
 ```bash
+yarn test
+yarn typecheck:playground
 yarn build
 ```
 

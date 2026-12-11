@@ -9,11 +9,18 @@ import { mergeStyles } from '../../utils/mergeStyles';
 // ---------------------------------------------------------------------------
 
 interface ButtonContextValue {
+  variant: 'primary' | 'secondary' | 'tertiary';
   size: 'small' | 'medium' | 'large';
   tone: 'brand' | 'neutral' | 'destructive' | 'inverse';
+  iconOnly: boolean;
 }
 
-const ButtonContext = React.createContext<ButtonContextValue>({ size: 'medium', tone: 'neutral' });
+const ButtonContext = React.createContext<ButtonContextValue>({
+  variant: 'primary',
+  size: 'medium',
+  tone: 'neutral',
+  iconOnly: false,
+});
 
 export function useButtonContext() {
   return React.useContext(ButtonContext);
@@ -30,8 +37,8 @@ export interface ButtonLabelProps extends React.ComponentPropsWithoutRef<'span'>
 const ButtonLabel = forwardRef<HTMLSpanElement, ButtonLabelProps>(
   ({ stylex: stylexProp, className, style, ...props }, ref) => {
     return (
-      <span 
-        ref={ref} 
+      <span
+        ref={ref}
         {...props}
         {...mergeStyles(stylex.props(styles.label, stylexProp), className, style)}
       />
@@ -46,11 +53,25 @@ export interface ButtonIconProps extends React.ComponentPropsWithoutRef<'span'> 
 
 const ButtonIcon = forwardRef<HTMLSpanElement, ButtonIconProps>(
   ({ stylex: stylexProp, className, style, ...props }, ref) => {
+    const { variant, size, tone, iconOnly } = useButtonContext();
+    const isPrimaryBadge = variant === 'primary' && !iconOnly;
+
     return (
-      <span 
-        ref={ref} 
+      <span
+        ref={ref}
         {...props}
-        {...mergeStyles(stylex.props(styles.icon, stylexProp), className, style)}
+        {...mergeStyles(
+          stylex.props(
+            styles.icon,
+            isPrimaryBadge && styles.iconBadge,
+            isPrimaryBadge && styles[`iconBadge_${size}` as keyof typeof styles],
+            isPrimaryBadge &&
+              (tone === 'destructive' ? styles.iconBadge_destructive : styles.iconBadge_accent),
+            stylexProp
+          ),
+          className,
+          style
+        )}
       />
     );
   }
@@ -75,17 +96,39 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
  * Used to trigger actions. The button type should indicate the importance of the action.
  *
  * @example
- * <Button variant="primary" tone="brand">
+ * <Button variant="primary">
  *   <Button.Icon>...</Button.Icon>
  *   <Button.Label>Label</Button.Label>
  * </Button>
  */
 const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ type = 'button', variant = 'primary', tone = 'brand', size = 'medium', iconOnly = false, stylex: stylexProp, className, style, children, ...props }, ref) => {
+  (
+    {
+      type = 'button',
+      variant = 'primary',
+      tone = 'neutral',
+      size = 'medium',
+      iconOnly = false,
+      stylex: stylexProp,
+      className,
+      style,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const inGroup = React.useContext(ButtonGroupContext);
 
+    const childElements = React.Children.toArray(children).filter((child): child is React.ReactElement =>
+      React.isValidElement(child)
+    );
+    const hasLeadingIcon = childElements.length > 0 && childElements[0].type === ButtonIcon;
+    const hasTrailingIcon =
+      childElements.length > 0 && childElements[childElements.length - 1].type === ButtonIcon;
+    const isPrimaryWithIcon = variant === 'primary' && !iconOnly && (hasLeadingIcon || hasTrailingIcon);
+
     return (
-      <ButtonContext.Provider value={{ size, tone }}>
+      <ButtonContext.Provider value={{ variant, size, tone, iconOnly }}>
         <button
           ref={ref}
           type={type}
@@ -96,6 +139,20 @@ const ButtonRoot = forwardRef<HTMLButtonElement, ButtonProps>(
               styles[variant],
               styles[`${variant}_${tone}` as keyof typeof styles],
               styles[size],
+              variant === 'primary' && !iconOnly && size === 'medium' && styles.primary_medium,
+              isPrimaryWithIcon && styles.primaryWithIcon,
+              isPrimaryWithIcon &&
+                hasLeadingIcon &&
+                !hasTrailingIcon &&
+                styles[`primaryLeadingIcon_${size}` as keyof typeof styles],
+              isPrimaryWithIcon &&
+                hasTrailingIcon &&
+                !hasLeadingIcon &&
+                styles[`primaryTrailingIcon_${size}` as keyof typeof styles],
+              isPrimaryWithIcon &&
+                hasLeadingIcon &&
+                hasTrailingIcon &&
+                styles[`primaryBothIcons_${size}` as keyof typeof styles],
               iconOnly && styles[`iconOnly_${size}` as keyof typeof styles],
               inGroup && styles.inGroup,
               stylexProp

@@ -47,6 +47,8 @@
     "README.md"
   ],
   "scripts": {
+    "dev": "vite --config vite.playground.config.ts",
+    "typecheck:playground": "tsc -p tsconfig.playground.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "tsc && vite build && node scripts/generate-ai-metadata.mjs",

@@ -19,7 +19,7 @@ export const styles = stylex.create({
     borderWidth: borders.hairline,
     borderStyle: 'solid',
     fontFamily: fonts.sans,
-    fontWeight: fontWeights.semiBold,
+    fontWeight: fontWeights.medium,
     borderRadius: shape.radiusMd,
     cursor: 'pointer',
     userSelect: 'none',
@@ -62,7 +62,7 @@ export const styles = stylex.create({
       transform: 'none',
     },
   },
-  
+
   // -- Sizes --
   small: {
     height: spacing.space8,
@@ -81,6 +81,53 @@ export const styles = stylex.create({
     paddingLeft: spacing.space5,
     paddingRight: spacing.space5,
     fontSize: fontSizes.bodyLg,
+  },
+
+  // -- Primary CTA Editorial Proportions --
+  primary_medium: {
+    height: 'auto',
+    minHeight: '42px',
+    paddingTop: spacing.space2,
+    paddingBottom: spacing.space2,
+  },
+  primaryWithIcon: {
+    gap: '10px',
+  },
+  primaryLeadingIcon_small: {
+    paddingLeft: '6px',
+    paddingRight: spacing.space3,
+  },
+  primaryLeadingIcon_medium: {
+    paddingLeft: '10px',
+    paddingRight: spacing.space5,
+  },
+  primaryLeadingIcon_large: {
+    paddingLeft: '10px',
+    paddingRight: spacing.space6,
+  },
+  primaryTrailingIcon_small: {
+    paddingLeft: spacing.space3,
+    paddingRight: '6px',
+  },
+  primaryTrailingIcon_medium: {
+    paddingLeft: spacing.space5,
+    paddingRight: '10px',
+  },
+  primaryTrailingIcon_large: {
+    paddingLeft: spacing.space6,
+    paddingRight: '10px',
+  },
+  primaryBothIcons_small: {
+    paddingLeft: '6px',
+    paddingRight: '6px',
+  },
+  primaryBothIcons_medium: {
+    paddingLeft: '10px',
+    paddingRight: '10px',
+  },
+  primaryBothIcons_large: {
+    paddingLeft: '10px',
+    paddingRight: '10px',
   },
 
   // -- Icon Only --
@@ -116,7 +163,7 @@ export const styles = stylex.create({
     },
     ':focus-visible': {
       zIndex: 2,
-    }
+    },
   },
 
   // -- Types / Variants --
@@ -124,14 +171,16 @@ export const styles = stylex.create({
     borderColor: 'transparent',
     boxShadow: elevation.elev1,
   },
-  secondary: {},
+  secondary: {
+    backgroundColor: colors.backgroundRaised,
+  },
   tertiary: {
     borderColor: 'transparent',
   },
 
   // -- Tones --
   primary_brand: {
-    backgroundColor: colors.fillBrandStrong,
+    backgroundColor: colors.fillStrong,
     color: colors.textInverseStrong,
   },
   primary_neutral: {
@@ -154,7 +203,7 @@ export const styles = stylex.create({
     color: colors.textBrand,
   },
   secondary_neutral: {
-    borderColor: colors.strokeStrong,
+    borderColor: colors.strokeWeak,
     color: colors.textStrong,
   },
   secondary_destructive: {
@@ -162,6 +211,7 @@ export const styles = stylex.create({
     color: colors.textError,
   },
   secondary_inverse: {
+    backgroundColor: 'transparent',
     borderColor: colors.strokeInverseStrong,
     color: colors.textInverseStrong,
   },
@@ -189,5 +239,30 @@ export const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-  }
+    flexShrink: 0,
+  },
+  iconBadge: {
+    borderRadius: shape.radiusSm,
+    flexShrink: 0,
+  },
+  iconBadge_small: {
+    width: '20px',
+    height: '20px',
+  },
+  iconBadge_medium: {
+    width: '24px',
+    height: '24px',
+  },
+  iconBadge_large: {
+    width: '28px',
+    height: '28px',
+  },
+  iconBadge_accent: {
+    backgroundColor: colors.accent,
+    color: '#FFFFFF',
+  },
+  iconBadge_destructive: {
+    backgroundColor: 'rgba(255, 255, 255, 0.16)',
+    color: '#FFFFFF',
+  },
 });

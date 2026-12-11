@@ -41,17 +41,17 @@ Underneath, interactive components (Modal, Select, Popover, Accordion, CheckboxG
 - **Compound API**: `<Avatar size="small"|"medium"|"large">`, `<Avatar.Image />`, `<Avatar.Fallback>`, `<Avatar.Badge><BadgeDot status="online" /></Avatar.Badge>`, `<Avatar.Group limit={3}>`
 
 ### Badge, BadgeCount & BadgeDot
-- **Badge**: `<Badge tone="brand"|"neutral"|"success"|"warning"|"error">`, `<Badge.Label>`, `<Badge.Icon>`
-- **BadgeCount**: `<BadgeCount count={12} max={99} />`
+- **Badge**: `<Badge tone="brand"|"neutral"|"inverse"|"success"|"warning"|"error"|"information">`, `<Badge.Label>`, `<Badge.Icon>` (`Geist Mono`, `tabular-nums`)
+- **BadgeCount**: `<BadgeCount count={12} max={99} />` (`Geist Mono`, `tabular-nums`)
 - **BadgeDot**: `<BadgeDot status="online"|"busy"|"away"|"offline"|"notification" />`
 
 ### Button & ButtonGroup
-- **Button Props**: `variant?: 'primary'|'secondary'|'tertiary'`, `tone?: 'brand'|'neutral'|'destructive'|'inverse'`, `size?: 'small'|'medium'|'large'`
+- **Button Props**: `variant?: 'primary'|'secondary'|'tertiary'`, `tone?: 'neutral'|'brand'|'destructive'|'inverse'` (defaults to `variant="primary"` + `tone="neutral"` using `colors.fillStrong`), `size?: 'small'|'medium'|'large'`
 - **Button Subcomponents**: `<Button.Label>`, `<Button.Icon>`
 - **ButtonGroup**: `<ButtonGroup><Button ... /></ButtonGroup>`
 
 ### Card
-- **Compound API**: `<Card variant="elevated"|"outlined"|"flat">`, `<Card.Media />`, `<Card.Content>`, `<Card.Heading>`, `<Card.Description>`, `<Card.Footer>`
+- **Compound API**: `<Card layout="vertical"|"horizontal" reactive={false}>`, `<Card.Media />`, `<Card.Content>`, `<Card.Icon>`, `<Card.Heading>`, `<Card.Description>`, `<Card.Footer>`
 
 ### CheckboxGroup
 - **Compound API**: `<CheckboxGroup value={[...]} onValueChange={...}>`, `<CheckboxGroup.Label>`, `<CheckboxGroup.Item value="...">`, `<CheckboxGroup.Hint>`, `<CheckboxGroup.Error>`
@@ -84,4 +84,4 @@ Underneath, interactive components (Modal, Select, Popover, Accordion, CheckboxG
 - **Tooltip**: `<Tooltip>`, `<Tooltip.Trigger asChild>`, `<Tooltip.Content>`
 
 ### Typography
-- **Props**: `variant?: 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'body'|'caption'`, `color?: 'strong'|'weak'|'brand'|'danger'`
+- **Props**: `variant?: 'displayLg'|'displayMd'|'displaySm'|'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'bodyLg'|'bodyMd'|'bodySm'|'captionLg'|'captionMd'|'captionSm'`, `color?: 'strong'|'weak'|'brand'|'disabled'|'error'|'warning'|'success'|'inverseStrong'|'inverseWeak'` (`Newsreader` 400 roman-only for `display*`, `Geist` for `h1`–`h6` & `body*`, `Geist Mono` + `tabular-nums` for `caption*`)
