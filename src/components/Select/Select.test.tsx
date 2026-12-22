@@ -17,6 +17,6 @@ describe('Select Component', () => {
     );
 
     expect(screen.getByText('Country')).toBeInTheDocument();
-    expect(screen.getByRole('button')).toBeInTheDocument();
+    expect(screen.getByRole('button')).toHaveTextContent('Spain');
   });
 });
