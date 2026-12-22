@@ -1,5 +1,11 @@
 # @floogic/ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 777c105: Fix `Select` displaying raw values instead of item labels before opening the popover, preserve original value casing on selection with `cmdk`, and support searching by displayed label via `keywords`.
+
 ## 0.3.0
 
 ### Minor Changes
