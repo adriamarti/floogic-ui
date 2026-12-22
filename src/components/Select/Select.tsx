@@ -135,6 +135,31 @@ const SelectRoot = (props: SelectProps) => {
   // We use a small state to force re-render when a new item registers so the Trigger can display its label.
   const [, setTick] = useState(0);
 
+  // Pre-collect Select.Item labels from children synchronously so Select.Trigger
+  // displays the human-readable label on initial render (before Popover mounts).
+  const collectLabels = (nodes: React.ReactNode) => {
+    React.Children.forEach(nodes, (child) => {
+      if (!React.isValidElement<{ value?: string; children?: React.ReactNode }>(child)) {
+        return;
+      }
+      const displayName =
+        typeof child.type === 'object' || typeof child.type === 'function'
+          ? (child.type as { displayName?: string }).displayName
+          : undefined;
+      if (
+        (child.type === SelectItem || displayName === 'Select.Item') &&
+        typeof child.props.value === 'string'
+      ) {
+        itemLabels.current.set(child.props.value, child.props.children);
+        return;
+      }
+      if (child.props.children) {
+        collectLabels(child.props.children);
+      }
+    });
+  };
+  collectLabels(children);
+
   const registerItem = useCallback((val: string, label: React.ReactNode) => {
     if (itemLabels.current.get(val) !== label) {
       itemLabels.current.set(val, label);
@@ -402,25 +427,30 @@ export const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
       }
     }, [value, children, context]);
 
-    const handleSelect = (currentValue: string) => {
+    const handleSelect = (cmdkValue: string) => {
+      const resolvedValue = value ?? cmdkValue;
       if (context.multiselect) {
         const currentVals = (context.value as string[]) || [];
         if (isSelected) {
-          context.onValueChange(currentVals.filter(v => v !== currentValue));
+          context.onValueChange(currentVals.filter(v => v !== resolvedValue));
         } else {
-          context.onValueChange([...currentVals, currentValue]);
+          context.onValueChange([...currentVals, resolvedValue]);
         }
       } else {
-        context.onValueChange(currentValue);
+        context.onValueChange(resolvedValue);
         context.setOpen(false);
       }
-      onSelect?.(currentValue);
+      onSelect?.(resolvedValue);
     };
+
+    const keywords =
+      typeof children === 'string' ? [children] : undefined;
 
     return (
       <Command.Item
         ref={ref}
         value={value}
+        keywords={keywords}
         onSelect={handleSelect}
         {...props}
         {...mergeStyles(
